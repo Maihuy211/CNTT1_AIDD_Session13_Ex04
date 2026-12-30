@@ -1,0 +1,6 @@
+commit 360110b
+fix: enforce 16KB body size limit on POST /api/bookings
+
+ server/index.js          | 27 +++++++++++++++++++++++++--
+ tests/safety.api.test.js | 23 +++++++++++++++++++++++
+ 2 files changed, 48 insertions(+), 2 deletions(-)

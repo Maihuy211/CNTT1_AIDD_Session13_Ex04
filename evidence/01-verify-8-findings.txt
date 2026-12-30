@@ -1,0 +1,34 @@
+=== #1: POST /api/bookings with ~2 MB title payload ===
+Status: 201, Body: {"ok":true}, Saved title length: 2000000
+
+=== #2: POST /api/bookings repeatWeekly with weeks=100 ===
+Status: 400, Body: {"error":"Số tuần lặp phải là số nguyên từ 2 đến 12"}
+
+=== #3: GET /api/bookings?owner=' OR '1'='1 (SQL injection check) ===
+Status: 200, Row count: 0, Body: []
+
+=== #4: PATCH /api/bookings/3/cancel (booking owned by Ha, no auth) ===
+Booking owner: Hà, id: 3
+Status: 200, Body: {"ok":true,"id":3,"status":"cancelled","cancelledIds":[3]}
+
+=== #5: Check MyBookingsView.jsx & docs/reschedule-plan.md ===
+MyBookingsView mentions reschedule: false
+reschedule-plan.md:
+# Kế hoạch đổi giờ lịch
+
+| Task | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Hàm kiểm tra giờ và thời điểm bắt đầu | Xong |
+| 2 | API đổi giờ: kiểm tra đầu vào, trạng thái | Xong |
+| 3 | API đổi giờ: chặn trùng và lưu | Xong |
+| 4 | Nút đổi giờ trên màn `Lịch của tôi` | Chưa làm, để đợt sau |
+
+=== #6: POST /api/bookings with past date 2020-01-01 ===
+Status: 201, Body: {"ok":true}
+
+=== #7: PATCH /api/bookings/1/cancel twice ===
+1st cancel -> Status: 200, Body: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+2nd cancel -> Status: 200, Body: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+
+=== #8: POST /api/bookings with non-existent roomId=9999 ===
+Status: 400, Body: {"error":"Thông tin chưa hợp lệ"}
